@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Securely enroll in your chosen course">
+    <title>Enrollment | CourseManager</title>
+    <!-- Modern Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <!-- Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.1/dist/umd/supabase.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="bg-blur"></div>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i data-lucide="graduation-cap"></i>
+            <span>CourseManager</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="#" id="logoutBtn" class="btn-nav">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="enrollment-container">
+            <div id="courseDetails" class="course-detail-card" data-aos="fade-right">
+                <div class="loading">
+                    <i data-lucide="loader" class="spin"></i>
+                    <span>Preparing course materials...</span>
+                </div>
+            </div>
+
+            <div class="payment-section" data-aos="fade-left">
+                <div class="section-title" style="text-align: left; margin-bottom: 2rem;">
+                    <span class="sub-title">Secure Checkout</span>
+                    <h2>Payment Details</h2>
+                </div>
+
+                <div id="paymentMessage" class="alert" style="display: none;"></div>
+
+                <div class="payment-summary">
+                    <h3 style="margin-bottom: 0.5rem;">Investment: <span id="coursePrice" class="highlight">$0</span>
+                    </h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">This is a demonstration environment. No
+                        actual charges will be applied.</p>
+                </div>
+
+                <form id="paymentForm">
+                    <div class="form-group">
+                        <label for="cardName">Cardholder Name</label>
+                        <input type="text" id="cardName" class="form-control" placeholder="Enter name on card" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cardNumber">Card Number</label>
+                        <input type="text" id="cardNumber" class="form-control" placeholder="1234 5678 9012 3456"
+                            maxlength="19" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiry">Expiry Date</label>
+                            <input type="text" id="expiry" class="form-control" placeholder="MM/YY" maxlength="5"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" class="form-control" placeholder="123" maxlength="4" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top: 1rem;">
+                        <span>Finalize Enrollment</span>
+                        <i data-lucide="credit-card"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-bottom">
+                <p>&copy; 2026 CourseManager. Secure. Modern. Professional.</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/supabase.js?v=1.1"></script>
+    <script src="js/auth.js?v=1.1"></script>
+    <script src="js/enroll.js?v=1.1"></script>
+    <script src="js/payment.js?v=1.1"></script>
+    <script>
+        lucide.createIcons();
+        AOS.init({ duration: 800, once: true });
+    </script>
+</body>
+
+</html>

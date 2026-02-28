@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CourseManager - Premium Education Platform">
+    <title>CourseManager | Elevate Your Learning</title>
+    <!-- Modern Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <!-- Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.1/dist/umd/supabase.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Premium Gradient Background Blur -->
+    <div class="bg-blur"></div>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i data-lucide="graduation-cap"></i>
+            <span>CourseManager</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="login.html">Login</a>
+            <a href="register.html" class="btn-nav">Get Started</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="hero" data-aos="zoom-in">
+            <div class="hero-content">
+                <span class="hero-badge" data-aos="fade-down" data-aos-delay="200">✨ The Future of Learning</span>
+                <h1 data-aos="fade-up" data-aos-delay="300">Master Skills with<br><span class="highlight">Expert
+                        Precision</span></h1>
+                <p data-aos="fade-up" data-aos-delay="400">Join a global community of thinkers and creators. Unlock
+                    high-impact courses designed to accelerate your career.</p>
+                <div class="hero-buttons" data-aos="fade-up" data-aos-delay="500">
+                    <a href="register.html" class="btn btn-primary btn-lg">
+                        <span>Start Learning</span>
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+                    <a href="courses.html" class="btn btn-outline btn-lg">
+                        <i data-lucide="play-circle"></i>
+                        <span>Explore Courses</span>
+                    </a>
+                </div>
+            </div>
+            <!-- Dynamic Hero Illustration Placeholder -->
+            <div class="hero-visual" data-aos="fade-left" data-aos-delay="600">
+                <div class="floating-card c1"><i data-lucide="code"></i></div>
+                <div class="floating-card c2"><i data-lucide="palette"></i></div>
+                <div class="floating-card c3"><i data-lucide="trending-up"></i></div>
+            </div>
+        </header>
+
+        <section class="features">
+            <div class="section-title" data-aos="fade-up">
+                <span class="sub-title">Why us?</span>
+                <h2>Redefining Education</h2>
+                <p>Experience a platform built for students, by experts.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon"><i data-lucide="users"></i></div>
+                    <h3>Expert Mentorship</h3>
+                    <p>Learn directly from industry leaders who share practical, real-world experience.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon"><i data-lucide="credit-card"></i></div>
+                    <h3>Smart Pricing</h3>
+                    <p>Get premium access without the premium price tag. Quality learning for everyone.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon"><i data-lucide="award"></i></div>
+                    <h3>Verified Certificates</h3>
+                    <p>Validate your hard work with certificates recognized by top global employers.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon"><i data-lucide="bar-chart-3"></i></div>
+                    <h3>Progress Analytics</h3>
+                    <p>Track your growth with intelligent dashboards and detailed performance insights.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section" data-aos="flip-up">
+            <div class="cta-content">
+                <h2>Transform Your Career Today</h2>
+                <p>Stop waiting for the perfect moment. Start building your future now.</p>
+                <div class="cta-buttons">
+                    <a href="register.html" class="btn btn-white btn-lg">Get Unlimited Access</a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>CourseManager</h3>
+                    <p>Enabling learners worldwide with accessible, premium education.</p>
+                </div>
+                <div class="footer-links-group">
+                    <a href="courses.html">Browse Courses</a>
+                    <a href="register.html">Become a Student</a>
+                    <a href="admin-login.html">Instructor Login</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CourseManager. Crafted with passion. | <a href="admin-login.html">Admin</a></p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/supabase.js?v=1.1"></script>
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+        // Initialize Animations
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+    </script>
+</body>
+
+</html>

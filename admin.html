@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Panel | CourseManager Suite">
+    <title>Admin Panel | CourseManager</title>
+    <!-- Premium Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <!-- Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.1/dist/umd/supabase.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="bg-blur"></div>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="admin-sidebar-brand" data-aos="fade-right">
+                <div class="brand-flex">
+                    <i data-lucide="shield-check" class="brand-icon"></i>
+                    <h2>CourseManager</h2>
+                </div>
+                <span>Management Suite</span>
+            </div>
+            <ul class="admin-nav" data-aos="fade-right" data-aos-delay="100">
+                <li><a href="#" class="active" data-section="dashboard" onclick="showSection('dashboard')">
+                        <i data-lucide="layout-dashboard"></i> Dashboard
+                    </a></li>
+                <li><a href="#" data-section="courses" onclick="showSection('courses')">
+                        <i data-lucide="book-copy"></i> Manage Courses
+                    </a></li>
+                <li><a href="#" data-section="students" onclick="showSection('students')">
+                        <i data-lucide="users"></i> Students
+                    </a></li>
+                <li><a href="#" data-section="enrollments" onclick="showSection('enrollments')">
+                        <i data-lucide="file-check"></i> Enrollments
+                    </a></li>
+                <li><a href="#" data-section="results" onclick="showSection('results')">
+                        <i data-lucide="graduation-cap"></i> Results
+                    </a></li>
+                <li><a href="#" data-section="certificates" onclick="showSection('certificates')">
+                        <i data-lucide="award"></i> Certificates
+                    </a></li>
+                <li class="nav-divider"></li>
+                <li><a href="index.html">
+                        <i data-lucide="home"></i> View Website
+                    </a></li>
+                <li><a href="#" id="adminLogoutBtn">
+                        <i data-lucide="log-out"></i> Logout
+                    </a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Dashboard Section -->
+            <div id="section-dashboard" class="admin-section">
+                <div class="admin-header" data-aos="fade-down">
+                    <h1>Operational Overview</h1>
+                    <div id="adminNameBadge" class="admin-header-badge">
+                        <i data-lucide="user"></i>
+                        <span id="adminName">Loading...</span>
+                    </div>
+                </div>
+
+                <div class="admin-stats">
+                    <div class="admin-stat-card" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="admin-stat-icon purple"><i data-lucide="book"></i></div>
+                        <div class="admin-stat-info">
+                            <h3 id="totalCourses">0</h3>
+                            <p>Total Courses</p>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="admin-stat-icon green"><i data-lucide="user-plus"></i></div>
+                        <div class="admin-stat-info">
+                            <h3 id="totalStudents">0</h3>
+                            <p>Total Students</p>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card" data-aos="zoom-in" data-aos-delay="400">
+                        <div class="admin-stat-icon red"><i data-lucide="file-text"></i></div>
+                        <div class="admin-stat-info">
+                            <h3 id="totalEnrollments">0</h3>
+                            <p>Enrollments</p>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card" data-aos="zoom-in" data-aos-delay="500">
+                        <div class="admin-stat-icon yellow"><i data-lucide="award"></i></div>
+                        <div class="admin-stat-info">
+                            <h3 id="totalCertificates">0</h3>
+                            <p>Certificates</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-panel">
+                    <div class="admin-panel-header">
+                        <h2>Recent Enrollments</h2>
+                    </div>
+                    <div class="admin-panel-body">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Course</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentEnrollments">
+                                <tr>
+                                    <td colspan="4" class="loading">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Courses Management Section -->
+            <div id="section-courses" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h1>Manage Courses</h1>
+                    <div class="admin-header-actions">
+                        <button class="btn btn-primary" onclick="openCourseModal()">+ Add Course</button>
+                    </div>
+                </div>
+
+                <div class="admin-panel">
+                    <div class="admin-panel-body">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Price</th>
+                                    <th>Duration</th>
+                                    <th>Enrollments</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="coursesTable">
+                                <tr>
+                                    <td colspan="5" class="loading">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Students Section -->
+            <div id="section-students" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h1>Students</h1>
+                </div>
+
+                <div class="admin-panel">
+                    <div class="admin-panel-body">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Enrolled Courses</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTable">
+                                <tr>
+                                    <td colspan="4" class="loading">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enrollments Section -->
+            <div id="section-enrollments" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h1>Enrollments</h1>
+                </div>
+
+                <div class="admin-panel">
+                    <div class="admin-panel-body">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Course</th>
+                                    <th>Status</th>
+                                    <th>Enrolled</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="enrollmentsTable">
+                                <tr>
+                                    <td colspan="5" class="loading">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="section-results" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h1>Publish Results</h1>
+                    <div class="admin-header-actions">
+                        <button class="btn btn-primary" onclick="openResultModal()">+ Publish Result</button>
+                    </div>
+                </div>
+
+                <div class="admin-panel">
+                    <div class="admin-panel-body">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Course</th>
+                                    <th>Grade</th>
+                                    <th>Percentage</th>
+                                    <th>Published</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsTable">
+                                <tr>
+                                    <td colspan="5" class="loading">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificates Section -->
+            <div id="section-certificates" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h1>Issue Certificates</h1>
+                    <div class="admin-header-actions">
+                        <button class="btn btn-primary" onclick="openCertificateModal()">+ Issue Certificate</button>
+                    </div>
+                </div>
+
+                <div class="admin-panel">
+                    <div class="admin-panel-body">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Course</th>
+                                    <th>Certificate #</th>
+                                    <th>Issued</th>
+                                    <th>Downloads</th>
+                                </tr>
+                            </thead>
+                            <tbody id="certificatesTable">
+                                <tr>
+                                    <td colspan="5" class="loading">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Course Modal -->
+    <div class="modal-overlay" id="courseModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="courseModalTitle">Add New Course</h2>
+                <button class="modal-close" onclick="closeModal('courseModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="courseForm">
+                    <input type="hidden" id="courseId">
+                    <div class="form-group">
+                        <label for="courseTitle">Course Title</label>
+                        <input type="text" id="courseTitle" class="form-control"
+                            placeholder="e.g. Web Development Fundamentals" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="courseDescription">Description</label>
+                        <textarea id="courseDescription" class="form-control"
+                            placeholder="Describe what students will learn..." required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="coursePrice">Price ($)</label>
+                            <input type="number" id="coursePrice" class="form-control" placeholder="49.99" step="0.01"
+                                min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="courseDuration">Duration (weeks)</label>
+                            <input type="number" id="courseDuration" class="form-control" placeholder="8" min="1"
+                                required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="courseCategory">Category</label>
+                        <select id="courseCategory" class="form-control" required>
+                            <option value="Development">Development</option>
+                            <option value="Design">Design</option>
+                            <option value="Business">Business</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="courseImage">Course Thumbnail</label>
+                        <div class="image-upload-wrapper">
+                            <input type="file" id="courseImage" class="form-control" accept="image/*"
+                                onchange="previewImage(this)">
+                            <div id="imagePreview" class="image-preview">
+                                <span>No image selected</span>
+                            </div>
+                            <input type="hidden" id="courseImageUrl">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('courseModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveCourse()">Save Course</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Publish Result Modal -->
+    <div class="modal-overlay" id="resultModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Publish Result</h2>
+                <button class="modal-close" onclick="closeModal('resultModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="resultForm">
+                    <div class="form-group">
+                        <label for="resultEnrollment">Select Enrollment</label>
+                        <select id="resultEnrollment" class="form-control" required>
+                            <option value="">Loading enrollments...</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="resultGrade">Grade</label>
+                            <select id="resultGrade" class="form-control" required>
+                                <option value="A+">A+</option>
+                                <option value="A">A</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B">B</option>
+                                <option value="B-">B-</option>
+                                <option value="C+">C+</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                                <option value="F">F</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="resultPercentage">Percentage</label>
+                            <input type="number" id="resultPercentage" class="form-control" placeholder="85" min="0"
+                                max="100" required>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('resultModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="publishResult()">Publish Result</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Issue Certificate Modal -->
+    <div class="modal-overlay" id="certificateModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Issue Certificate</h2>
+                <button class="modal-close" onclick="closeModal('certificateModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="certificateForm">
+                    <div class="form-group">
+                        <label for="certEnrollment">Select Completed Enrollment</label>
+                        <select id="certEnrollment" class="form-control" required>
+                            <option value="">Loading enrollments...</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('certificateModal')">Cancel</button>
+                <button class="btn btn-success" onclick="issueCertificate()">Issue Certificate</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/supabase.js?v=1.1"></script>
+    <script src="js/admin.js?v=1.1"></script>
+    <script>
+        // Initialize Premium Features
+        lucide.createIcons();
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // Toggle Sidebar for Mobile
+        function toggleSidebar() {
+            document.getElementById('adminSidebar').classList.toggle('open');
+        }
+    </script>
+</body>
+
+</html>

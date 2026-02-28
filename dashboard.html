@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your learning dashboard">
+    <title>Dashboard | CourseManager</title>
+    <!-- Modern Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <!-- Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.1/dist/umd/supabase.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="bg-blur"></div>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i data-lucide="graduation-cap"></i>
+            <span>CourseManager</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="#" id="logoutBtn" class="btn-nav">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="dashboard">
+            <header class="dashboard-header" data-aos="fade-down">
+                <span class="sub-title">Personal Dashboard</span>
+                <h1>Welcome back, <span id="userName" class="highlight">Student</span></h1>
+                <p class="role-badge">
+                    <i data-lucide="shield"></i>
+                    <span id="userRole">Learner</span>
+                </p>
+            </header>
+
+            <div class="admin-stats" style="margin-bottom: 3rem;">
+                <div class="admin-stat-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="admin-stat-icon purple">
+                        <i data-lucide="book-open"></i>
+                    </div>
+                    <div class="admin-stat-info">
+                        <h3 id="enrolledCount">0</h3>
+                        <p>Enrolled Courses</p>
+                    </div>
+                </div>
+                <div class="admin-stat-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="admin-stat-icon green">
+                        <i data-lucide="check-circle"></i>
+                    </div>
+                    <div class="admin-stat-info">
+                        <h3 id="completedCount">0</h3>
+                        <p>Completed</p>
+                    </div>
+                </div>
+                <div class="admin-stat-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="admin-stat-icon yellow">
+                        <i data-lucide="award"></i>
+                    </div>
+                    <div class="admin-stat-info">
+                        <h3 id="certificateCount">0</h3>
+                        <p>Certificates</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="dashboard-section" data-aos="fade-up">
+                <div class="section-title" style="text-align: left; margin-bottom: 2rem;">
+                    <h2>Quick Actions</h2>
+                </div>
+                <div class="action-buttons">
+                    <a href="courses.html" class="btn btn-primary">
+                        <i data-lucide="search"></i>
+                        <span>Browse Courses</span>
+                    </a>
+                    <a href="result.html" class="btn btn-outline">
+                        <i data-lucide="bar-chart-2"></i>
+                        <span>View Results</span>
+                    </a>
+                    <a href="certificate.html" class="btn btn-outline">
+                        <i data-lucide="file-badge"></i>
+                        <span>My Certificates</span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="dashboard-section" data-aos="fade-up" data-aos-delay="200">
+                <div class="section-title" style="text-align: left; margin-bottom: 2rem;">
+                    <h2>My Active Courses</h2>
+                </div>
+                <div id="enrolledCourses" class="course-grid">
+                    <div class="loading">
+                        <i data-lucide="loader" class="spin"></i>
+                        <span>Analyzing your progress...</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-bottom">
+                <p>&copy; 2026 CourseManager. Advancing knowledge together.</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/supabase.js?v=1.1"></script>
+    <script src="js/auth.js?v=1.1"></script>
+    <script src="js/courses.js?v=1.1"></script>
+    <script>
+        lucide.createIcons();
+        AOS.init({ duration: 800, once: true });
+    </script>
+</body>
+
+</html>

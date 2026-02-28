@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Secure Admin Access - CourseManager">
+    <title>Admin Login | CourseManager</title>
+    <!-- Modern Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <!-- Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.1/dist/umd/supabase.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: var(--bg-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .admin-login-card {
+            background: var(--glass);
+            backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            padding: 3.5rem;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .admin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .btn-admin {
+            margin-top: 1rem;
+        }
+
+        .footer-links {
+            margin-top: 2.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-blur"></div>
+
+    <div class="admin-login-card" data-aos="zoom-in">
+        <div class="admin-badge">
+            <i data-lucide="shield-check" style="width:16px;height:16px;"></i>
+            <span>Management Suite</span>
+        </div>
+        <h1>System Access</h1>
+        <p class="subtitle">Enter credentials to unlock control center</p>
+
+        <div id="errorMessage" class="alert alert-danger" style="display: none; margin-bottom: 2rem;"></div>
+
+        <form id="adminLoginForm">
+            <div class="form-group">
+                <label for="email">Admin Identifier</label>
+                <input type="email" id="email" class="form-control" placeholder="admin@coursemanager.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Security Protocol</label>
+                <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg btn-admin" id="submitBtn">
+                <span>Unlock Terminal</span>
+                <i data-lucide="key"></i>
+            </button>
+        </form>
+
+        <div class="footer-links">
+            <a href="index.html">
+                <i data-lucide="arrow-left" style="width:16px;height:16px;"></i>
+                <span>Return to Public Portal</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/supabase.js?v=1.1"></script>
+    <script>
+        // Initialize Premium Features
+        lucide.createIcons();
+        AOS.init({ duration: 800, once: true });
+
+        // =============================================
+        // 🛡️ ADMIN CREDENTIALS (Requested by user)
+        // =============================================
+        const ADMIN_EMAIL = 'raramahmudsadi8@gmail.com';
+        const ADMIN_PASSWORD = 'Sadi11223344';
+        // =============================================
+
+        const loginForm = document.getElementById('adminLoginForm');
+        const errorDiv = document.getElementById('errorMessage');
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submitBtn');
+            const inputEmail = document.getElementById('email').value.trim();
+            const inputPassword = document.getElementById('password').value;
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>Verifying...</span><i data-lucide="loader" class="spin"></i>';
+            lucide.createIcons();
+            errorDiv.style.display = 'none';
+
+            if (inputEmail !== ADMIN_EMAIL || inputPassword !== ADMIN_PASSWORD) {
+                errorDiv.innerHTML = "❌ Invalid credentials provided.";
+                errorDiv.style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<span>Unlock Terminal</span><i data-lucide="key"></i>';
+                lucide.createIcons();
+                return;
+            }
+
+            async function attemptLogin(retryCount = 0) {
+                try {
+                    const client = window.getSupabase();
+                    if (!client) throw new Error("Initializing connection...");
+
+                    const { data, error: authError } = await client.auth.signInWithPassword({
+                        email: inputEmail,
+                        password: inputPassword
+                    });
+
+                    if (data.user && !authError) {
+                        submitBtn.innerHTML = '<span>Access Granted</span><i data-lucide="check"></i>';
+                        lucide.createIcons();
+                        setTimeout(() => window.location.href = 'admin.html', 800);
+                        return;
+                    }
+
+                    if (authError) {
+                        if (authError.message.includes('querying schema') && retryCount < 1) {
+                            submitBtn.innerHTML = '<span>Syncing...</span><i data-lucide="refresh-cw" class="spin"></i>';
+                            lucide.createIcons();
+                            setTimeout(() => attemptLogin(retryCount + 1), 2000);
+                            return;
+                        }
+                        throw authError;
+                    }
+                } catch (err) {
+                    errorDiv.innerHTML = `❌ Access Denied: ${err.message}`;
+                    errorDiv.style.display = 'block';
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<span>Unlock Terminal</span><i data-lucide="key"></i>';
+                    lucide.createIcons();
+                }
+            }
+
+            attemptLogin();
+        });
+    </script>
+</body>
+
+</html>

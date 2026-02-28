@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Access your earned credentials">
+    <title>Certificates | CourseManager</title>
+    <!-- Modern Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <!-- Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.1/dist/umd/supabase.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="bg-blur"></div>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i data-lucide="graduation-cap"></i>
+            <span>CourseManager</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="#" id="logoutBtn" class="btn-nav">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header" data-aos="fade-down">
+            <span class="sub-title">Credentials</span>
+            <h1>My certificates</h1>
+            <p>Showcase your verified skills and professional growth.</p>
+        </div>
+
+        <div id="certificatesList" class="certificates-container" data-aos="fade-up">
+            <div class="loading">
+                <i data-lucide="loader" class="spin"></i>
+                <span>Retrieving your credentials...</span>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-bottom">
+                <p>&copy; 2026 CourseManager. Certified Excellence.</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/supabase.js?v=1.1"></script>
+    <script src="js/auth.js?v=1.1"></script>
+    <script src="js/certificate.js?v=1.1"></script>
+    <script>
+        lucide.createIcons();
+        AOS.init({ duration: 800, once: true });
+    </script>
+</body>
+
+</html>
